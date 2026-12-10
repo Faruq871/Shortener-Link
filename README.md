@@ -35,17 +35,6 @@ pip install -r requirements.txt
 3. Execute `schema.sql`.
 4. Copy your project URL and service-role key.
 
-
-## Streamlit Secrets
-
-Add the following values in the application settings:
-
-```toml
-SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
-SUPABASE_SERVICE_ROLE_KEY = "YOUR-SERVICE-ROLE-KEY"
-SHORTENER_BASE_URL = "https://YOUR-APP-NAME.streamlit.app"
-```
-
 ## Short URL Format
 
 ```text
