@@ -88,13 +88,25 @@ if "go" in st.query_params:
 
 # Dashboard
 st.title("Shortener Link")
-st.caption("Create and manage your own short URLs.")
+st.caption("Create and manage your own short URLs")
+st.caption(
+    "Your link will look like this: "
+    "https://shortener-link-url.streamlit.app/?go=your-alias"
+)
 
 with st.sidebar:
-    st.header("Linkdrop")
-    st.code(BASE_URL)
-    st.caption("Your public short links use the format:")
-    st.code(f"{BASE_URL}/?go=your-alias")
+    st.title("About Linkdrop")
+    st.markdown(
+        """
+        Linkdrop is a simple URL shortener that turns long URLs
+        into short, customizable links.
+
+        Create custom aliases, track link clicks, and manage
+        your links from a single dashboard.    
+        
+        Built with Streamlit and Supabase.
+        """
+    )
 
 
 create_tab, manage_tab = st.tabs(["Create Link", "Manage Links"])
