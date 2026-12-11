@@ -144,7 +144,7 @@ with create_tab:
                 payload["slug"] = custom_slug
 
             try:
-                result = db.table("_linkdrop_links").insert(payload).execute()
+                result = db.table("linkdrop_links").insert(payload).execute()
                 created = result.data[0]
 
                 short_url = f"{BASE_URL}/?go={created['slug']}"
