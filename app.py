@@ -99,7 +99,7 @@ with st.sidebar:
     st.markdown(
         """
         Shortener Link is a simple URL shortener that turns long URLs
-        into short, customizable links
+        into customizable links
         
         Built with Streamlit and Supabase
         """
