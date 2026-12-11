@@ -91,7 +91,7 @@ st.title("Shortener Link")
 st.caption("Create and manage your own short URLs")
 st.caption(
     "Your link will look like this: "
-    "https://shortener-link-url.streamlit.app/?go=your-alias"
+    "https://shortener-link-url.streamlit.app/?go=custom-link"
 )
 
 with st.sidebar:
@@ -120,7 +120,7 @@ with create_tab:
         )
 
         custom_slug = st.text_input(
-            "Custom alias",
+            "Custom Link",
             placeholder="my-custom-link"
         )
 
