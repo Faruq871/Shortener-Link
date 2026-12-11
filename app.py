@@ -6,7 +6,7 @@ import streamlit.components.v1 as components
 from supabase import create_client
 
 
-st.set_page_config(page_title="Linkdrop", page_icon="🔗", layout="wide")
+st.set_page_config(page_title="Shortener Link", page_icon="🔗", layout="wide")
 
 SLUG_PATTERN = re.compile(r"^[A-Za-z0-9_-]{3,40}$")
 
@@ -33,7 +33,7 @@ def get_base_url():
 
 def get_link(slug):
     result = (
-        db.table("links")
+        db.table("linkdrop_links")
         .select("*")
         .eq("slug", slug)
         .eq("is_active", True)
@@ -77,7 +77,7 @@ if "go" in st.query_params:
         st.stop()
 
     try:
-        db.table("links").update(
+        db.table("linkdrop_links").update(
             {"clicks": int(link.get("clicks", 0)) + 1}
         ).eq("id", link["id"]).execute()
     except Exception:
@@ -87,7 +87,7 @@ if "go" in st.query_params:
 
 
 # Dashboard
-st.title("🔗 Linkdrop")
+st.title("Shortener Link")
 st.caption("Create and manage your own short URLs.")
 
 with st.sidebar:
@@ -144,7 +144,7 @@ with create_tab:
                 payload["slug"] = custom_slug
 
             try:
-                result = db.table("links").insert(payload).execute()
+                result = db.table("_linkdrop_links").insert(payload).execute()
                 created = result.data[0]
 
                 short_url = f"{BASE_URL}/?go={created['slug']}"
@@ -179,7 +179,7 @@ with manage_tab:
 
     try:
         response = (
-            db.table("links")
+            db.table("linkdrop_links")
             .select("*")
             .order("created_at", desc=True)
             .execute()
@@ -222,19 +222,19 @@ with manage_tab:
                 with col2:
                     if link["is_active"]:
                         if st.button("Disable", key=f"disable_{link['id']}"):
-                            db.table("links").update(
+                            db.table("linkdrop_links").update(
                                 {"is_active": False}
                             ).eq("id", link["id"]).execute()
                             st.rerun()
                     else:
                         if st.button("Enable", key=f"enable_{link['id']}"):
-                            db.table("links").update(
+                            db.table("linkdrop_links").update(
                                 {"is_active": True}
                             ).eq("id", link["id"]).execute()
                             st.rerun()
 
                     if st.button("Delete", key=f"delete_{link['id']}"):
-                        db.table("links").delete().eq(
+                        db.table("linkdrop_links").delete().eq(
                             "id", link["id"]
                         ).execute()
                         st.rerun()
