@@ -95,16 +95,13 @@ st.caption(
 )
 
 with st.sidebar:
-    st.title("About Linkdrop")
+    st.title("About Shortener Link")
     st.markdown(
         """
-        Linkdrop is a simple URL shortener that turns long URLs
-        into short, customizable links.
-
-        Create custom aliases, track link clicks, and manage
-        your links from a single dashboard.    
+        Shortener Link is a simple URL shortener that turns long URLs
+        into short, customizable links
         
-        Built with Streamlit and Supabase.
+        Built with Streamlit and Supabase
         """
     )
 
